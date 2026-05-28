@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 20th Birthday Neel! 🎂🎤🔥</title>
+    
+    <!-- SEO Optimization -->
+    <meta name="description" content="A cinematic, musical, and hilarious birthday tribute to Neel. Explore his singer journey, memory gallery, savage roast mode, mini arcade games, and horizontal timeline!">
+    <meta name="keywords" content="Neel, Birthday, Cinematic Tribute, Singer Journey, Arcade Mini Games, Ex Archive">
+    <meta name="author" content="Antigravity Agentic AI">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- FontAwesome Pro Icons CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 1. Custom Mouse Glow Overlay -->
+    <div class="cursor-glow"></div>
+
+    <!-- 2. VHS Glitch Scanlines Overlay -->
+    <div class="vhs-overlay"></div>
+
+    <!-- 3. Dynamic Backdrop Canvas -->
+    <canvas id="background-canvas"></canvas>
+    
+    <!-- 4. Global Overlay Visual Effects Canvas (Fireworks, Confetti, Rain, Balloons) -->
+    <canvas id="overlay-effects-canvas"></canvas>
+
+    <!-- 5. Global Background Lighting -->
+    <div class="cinematic-bg-gradient"></div>
+    
+    <!-- Global Background Soundtrack Looper -->
+    <audio id="global-bg-audio" loop src="audio/lyrical-barbaad.mp3" preload="auto"></audio>
+
+    <!-- ==========================================
+         CINEMATIC CHAPTER NAVIGATION HUD (Netflix style)
+         ========================================== -->
+    <div class="cinema-nav-hud glass-panel neon-glow-cyan" id="cinema-nav-hud">
+        <span class="hud-chapter-label" id="hud-chapter-label">Chapter 1: The Blast 🎉</span>
+        <div class="hud-chapters">
+            <button class="hud-chapter-dot active" data-scene="birthday-blast" data-music="celebration" title="Grand Blast"></button>
+            <button class="hud-chapter-dot" data-scene="gallery" data-music="celebration" title="Memory Hub"></button>
+            <button class="hud-chapter-dot" data-scene="singer" data-music="singer" title="Music Journey"></button>
+            <button class="hud-chapter-dot" data-scene="photo-bio" data-music="bio" title="AI Bio Analysis"></button>
+            <button class="hud-chapter-dot" data-scene="timeline" data-music="timeline" title="Timeline"></button>
+            <button class="hud-chapter-dot" data-scene="games" data-music="games" title="Arcade Game Zone"></button>
+            <button class="hud-chapter-dot" data-scene="cake-cutting" data-music="finale" title="Finale Cutting"></button>
+        </div>
+        <button class="hud-nav-btn" onclick="transitionToNextScene()"><i class="fas fa-step-forward"></i></button>
+    </div>
+
+
+
+    <!-- ==========================================================================
+         SCENE 1: INTRO LOADING & RETRO LOGIN TERMINAL
+         ========================================================================== -->
+    <section class="scene-container active" id="scene-intro">
+        <div class="intro-container glass-panel neon-glow-pink">
+            <h1 class="cinematic-title text-center mb-4">NEEL'S 20th CHRONICLES</h1>
+            
+            <!-- Typewriter boot diagnostic -->
+            <div class="retro-terminal" id="loading-terminal">
+                > PRESS ENTER TO INITIATE EXPERIENCE...
+            </div>
+            
+            <button class="enter-epic-btn mx-auto d-block" id="enter-experience-btn">
+                Enter Experience <i class="fas fa-play ms-2"></i>
+            </button>
+
+            <!-- Glassmorphic neon-glow Login form -->
+            <div class="login-card" id="login-card-panel">
+                <h4 class="text-center mb-4 font-bold text-uppercase" style="letter-spacing: 2px; color: var(--neon-pink);">Security Credentials</h4>
+                
+                <form id="login-form-submit">
+                    <div class="form-floating mb-3">
+                        <input type="text" class="form-control" id="username-field" placeholder="Username" required autocomplete="off">
+                        <label for="username-field"><i class="fas fa-user-ninja me-2"></i>Username</label>
+                    </div>
+                    <div class="form-floating mb-4">
+                        <input type="password" class="form-control" id="password-field" placeholder="Password" required>
+                        <label for="password-field"><i class="fas fa-key me-2"></i>Password (Birth Year)</label>
+                    </div>
+                    <button type="submit" class="btn login-btn w-100 py-3">
+                        Decrypt Timeline <i class="fas fa-unlock-alt ms-2"></i>
+                    </button>
+                </form>
+                <div class="login-error-msg" id="login-error-msg"></div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ==========================================================================
+         SCENE 2: GRAND CELEBRATION BLAST
+         ========================================================================== -->
+    <section class="scene-container" id="scene-birthday-blast">
+        <div class="blast-center glass-panel neon-glow-pink p-5 text-center">
+            <span class="cinema-banner-tag">Cinematic Memoir 2026</span>
+            <h2 class="huge-birthday-title neon-title-pink">HAPPY BIRTHDAY<br>NEEL 🎂🔥</h2>
+            
+            <p class="banglish-epic-caption">
+                "Aajke pura main character vibes, Neel! 🔥<br>
+                Tor sathe katano moment gula literally legendary, 😭<br>
+                Abar arekta bochor par hoye gelo, and the music is just starting!"
+            </p>
+            
+            <button class="continue-story-btn neon-glow-pink mt-4" id="btn-celebrate-continue" onclick="transitionToNextScene()">
+                Continue The Story 🎬
+            </button>
+        </div>
+    </section>
+
+
+    <!-- ==========================================================================
+         SCENE 3: MEMORY GALLERY 📸
+         ========================================================================== -->
+    <section class="scene-container" id="scene-gallery">
+        <div class="container text-center z-3">
+            <h2 class="cinematic-title neon-title-pink">MEMORY ARCHIVE</h2>
+            <p class="text-muted mb-5" style="font-size:0.95rem;">Tor childhood dynamic grid board. Click on cards to zoom! 📸</p>
+            
+            <!-- Sleek Glassmorphic Archive Cards -->
+            <div class="gallery-grid">
+                
+                <!-- Memory Card 1 -->
+                <div class="memory-card">
+                    <div class="memory-img-wrapper">
+                        <img src="images/1.jpeg" alt="Memory 1" class="memory-img">
+                    </div>
+                    <div class="memory-caption">
+                        “Childhood main character vibes! School lunchbox uhao korar mastermind 😭🔥”
+                    </div>
+                </div>
+                
+                <!-- Memory Card 2 -->
+                <div class="memory-card">
+                    <div class="memory-img-wrapper">
+                        <img src="images/2.jpeg" alt="Memory 2" class="memory-img">
+                    </div>
+                    <div class="memory-caption">
+                        “Smile ta deeply funny, kintu bonding ta strictly legendary! 😭❤️ dokaner chai ar deep talks on school corners...”
+                    </div>
+                </div>
+                
+                <!-- Memory Card 3 -->
+                <div class="memory-card">
+                    <div class="memory-img-wrapper">
+                        <img src="images/3.jpeg" alt="Memory 3" class="memory-img">
+                    </div>
+                    <div class="memory-caption">
+                        “Selfie angle a double master's degree hold kora single rockstar vibes! 📸🔥 gallery storage is permanently crying!”
+                    </div>
+                </div>
+                
+                <!-- Memory Card 4 -->
+                <div class="memory-card">
+                    <div class="memory-img-wrapper">
+                        <img src="images/4.jpeg" alt="Memory 4" class="memory-img">
+                    </div>
+                    <div class="memory-caption">
+                        “Late night deep talks, midnight status uploads, and permanently installed emotional damages 💔😭”
+                    </div>
+                </div>
+                
+                <!-- Memory Card 5 -->
+                <div class="memory-card">
+                    <div class="memory-img-wrapper">
+                        <img src="images/5.jpeg" alt="Memory 5" class="memory-img">
+                    </div>
+                    <div class="memory-caption">
+                        “Mic dhorlei vibe change! Vocal cord e high emotional chords decoded 🎤🔥 Arijit covers coverage absolute perfection status!”
+                    </div>
+                </div>
+                
+                <!-- Memory Card 6 -->
+                <div class="memory-card">
+                    <div class="memory-img-wrapper">
+                        <img src="images/6.jpeg" alt="Memory 6" class="memory-img">
+                    </div>
+                    <div class="memory-caption">
+                        “Puro cinema hall spotlight! Group pictures e literal main character highlights on stage entry vibes 🌟👑”
+                    </div>
+                </div>
+                
+                <!-- Memory Card 7 -->
+                <div class="memory-card">
+                    <div class="memory-img-wrapper">
+                        <img src="images/7.jpeg" alt="Memory 7" class="memory-img">
+                    </div>
+                    <div class="memory-caption">
+                        “Childhood innocence acting phase but last bench e table drums dynamic cover tracks initiations 💀😂”
+                    </div>
+                </div>
+                
+                <!-- Memory Card 8 -->
+                <div class="memory-card">
+                    <div class="memory-img-wrapper">
+                        <img src="images/8.jpeg" alt="Memory 8" class="memory-img">
+                    </div>
+                    <div class="memory-caption">
+                        “Big 20! Entering mature adulting chronicles with legendary friendship goals and permanent rockstar status! 🎂🔥”
+                    </div>
+                </div>
+
+            </div>
+            <button class="continue-story-btn neon-glow-pink mt-5" id="btn-gallery-continue" onclick="transitionToNextScene()">
+                Next Chapter 🎬
+            </button>
+        </div>
+    </section>
+
+
+    <!-- ==========================================================================
+         SCENE 4: NEEL'S MUSIC JOURNEY 🎤
+         ========================================================================== -->
+    <section class="scene-container" id="scene-singer">
+        <!-- Main playback audio tag -->
+        <audio id="music-journey-audio" src="audio/1.aac" preload="auto"></audio>
+        
+        <div class="spotlight-mask"></div>
+        <div class="singer-layout">
+            <h2 class="cinematic-title neon-title-cyan text-center">NEEL'S MUSIC JOURNEY</h2>
+            <p class="text-center text-muted mb-4" style="font-size:0.95rem; max-width: 550px;">
+                *Drag your mouse or touch the screen to cast a spotlight and reveal hidden chords & lyric notes! 🔦*
+            </p>
+            
+            <!-- Neel's Singing Photo centerpiece (Exclusive to Chapter 4) -->
+            <div class="music-photo-card glass-panel neon-glow-cyan mb-4" id="music-photo-card" style="width: 100%; max-width: 320px; aspect-ratio: 3/4; overflow: hidden; border-radius: 15px; box-shadow: 0 0 20px rgba(0, 243, 255, 0.3);">
+                <img src="images/singing_neel.jpg" alt="Neel Singing Live" class="music-photo" style="width: 100%; height: 100%; object-fit: cover; filter: brightness(0.95) contrast(1.05);">
+            </div>
+            
+            <!-- Premium Glassmorphic Multi-Track Audio Player Hub (Below Image) -->
+            <div class="audio-player-hub glass-panel neon-glow-cyan p-4 w-100 mb-2" id="audio-player-hub" style="max-width: 480px; border-radius: 18px; background: rgba(10, 25, 30, 0.45); position: relative; box-shadow: 0 0 25px rgba(0, 243, 255, 0.15);">
+                
+                <!-- Track Meta Info Badge -->
+                <div class="audio-track-info text-center mb-3">
+                    <span class="badge rounded-pill mb-2" id="track-number-badge" style="background: rgba(0, 243, 255, 0.15); border: 1px solid rgba(0, 243, 255, 0.35); color: var(--neon-cyan); font-weight: 800; letter-spacing: 2px; font-size: 0.7rem; padding: 6px 14px; text-transform: uppercase;">TRACK 1 OF 2</span>
+                    <h4 id="audio-track-title" class="text-white font-bold mb-1" style="font-size: 1.15rem; letter-spacing: 1px;">Neel's Acoustic Journey 1</h4>
+                    <p id="audio-track-file" class="text-muted mb-0" style="font-size: 0.7rem; font-family: monospace; opacity: 0.6;">audio/1.aac</p>
+                </div>
+                
+                <!-- Live Visualizer Equalizer Sticks -->
+                <div class="waves-container mt-2 mb-3" style="position: relative; height: 50px; display: flex; align-items: flex-end; justify-content: center; gap: 4px; width: 100%;">
+                    <div class="wave-stick" style="animation-delay: 0.1s; width: 5px; border-radius: 3px; background: linear-gradient(to top, var(--neon-cyan), #fff); height: 8px;"></div>
+                    <div class="wave-stick" style="animation-delay: 0.3s; width: 5px; border-radius: 3px; background: linear-gradient(to top, var(--neon-cyan), #fff); height: 8px;"></div>
+                    <div class="wave-stick" style="animation-delay: 0.2s; width: 5px; border-radius: 3px; background: linear-gradient(to top, var(--neon-cyan), #fff); height: 8px;"></div>
+                    <div class="wave-stick" style="animation-delay: 0.5s; width: 5px; border-radius: 3px; background: linear-gradient(to top, var(--neon-cyan), #fff); height: 8px;"></div>
+                    <div class="wave-stick" style="animation-delay: 0.4s; width: 5px; border-radius: 3px; background: linear-gradient(to top, var(--neon-cyan), #fff); height: 8px;"></div>
+                    <div class="wave-stick" style="animation-delay: 0.7s; width: 5px; border-radius: 3px; background: linear-gradient(to top, var(--neon-cyan), #fff); height: 8px;"></div>
+                    <div class="wave-stick" style="animation-delay: 0.6s; width: 5px; border-radius: 3px; background: linear-gradient(to top, var(--neon-cyan), #fff); height: 8px;"></div>
+                    <div class="wave-stick" style="animation-delay: 0.9s; width: 5px; border-radius: 3px; background: linear-gradient(to top, var(--neon-cyan), #fff); height: 8px;"></div>
+                    <div class="wave-stick" style="animation-delay: 0.8s; width: 5px; border-radius: 3px; background: linear-gradient(to top, var(--neon-cyan), #fff); height: 8px;"></div>
+                    <div class="wave-stick" style="animation-delay: 1.1s; width: 5px; border-radius: 3px; background: linear-gradient(to top, var(--neon-cyan), #fff); height: 8px;"></div>
+                    <div class="wave-stick" style="animation-delay: 1.0s; width: 5px; border-radius: 3px; background: linear-gradient(to top, var(--neon-cyan), #fff); height: 8px;"></div>
+                </div>
+                
+                <!-- Custom Timeline Seek Drag-bar -->
+                <div class="track-bar-container w-100" id="track-bar" style="height: 6px; background: rgba(255,255,255,0.08); border-radius: 3px; position: relative; cursor: pointer; margin-top: 1rem;">
+                    <div class="track-progress" id="track-progress" style="position: absolute; left: 0; top: 0; height: 100%; width: 0%; background: linear-gradient(to right, var(--neon-pink), var(--neon-cyan)); border-radius: 3px; box-shadow: 0 0 8px var(--neon-cyan); transition: width 0.1s linear;"></div>
+                </div>
+                <div class="track-time-labels d-flex justify-content-between w-100" style="margin-top: 6px; font-size: 0.75rem; color: var(--text-muted);">
+                    <span id="cur-time">0:00</span>
+                    <span id="tot-time">0:00</span>
+                </div>
+                
+                <!-- Symmetrical Music Player Controls -->
+                <div class="music-player-controls mt-3" style="display: flex; justify-content: center; align-items: center; gap: 22px;">
+                    <button class="player-btn" id="player-prev" title="Previous Track" style="width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.1); color: white; background: rgba(255,255,255,0.03);"><i class="fas fa-step-backward"></i></button>
+                    <button class="player-btn play-toggle" id="play-toggle" title="Play/Pause" style="width: 58px; height: 58px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.15); color: white; background: rgba(255,255,255,0.05); font-size: 1.25rem;"><i class="fas fa-play"></i></button>
+                    <button class="player-btn" id="player-next" title="Next Track" style="width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.1); color: white; background: rgba(255,255,255,0.03);"><i class="fas fa-step-forward"></i></button>
+                </div>
+            </div>
+            
+            <!-- Dynamic scrollable lyric subtitle container -->
+            <div class="scrolling-lyrics-container">
+                <div class="lyrics-scroller" id="lyrics-scroller">
+                    <!-- Injected dynamically by JS -->
+                </div>
+            </div>
+            
+            <!-- Chapter Unlock Tip Alert -->
+            <p class="text-muted mt-2 text-center text-uppercase tracking-wider font-bold" id="video-unlock-tip" style="font-size:0.65rem; color: var(--neon-pink) !important;">
+                *Play and complete the singing documentary track to unlock the next chapter!*
+            </p>
+            
+            <button class="continue-story-btn neon-glow-cyan mt-4" id="btn-singer-continue" onclick="transitionToNextScene()">
+                Next Chapter 🎬
+            </button>
+        </div>
+    </section>
+
+
+    <!-- ==========================================================================
+         SCENE 5: AI PHOTO ANALYSIS BIO 📖
+         ========================================================================== -->
+    <section class="scene-container" id="scene-photo-bio">
+        <div class="container z-3">
+            <h2 class="cinematic-title neon-title-cyan text-center">AI MEMORY ANALYZER</h2>
+            <p class="text-muted text-center mb-5" style="font-size:0.95rem; max-width: 600px; margin: 0 auto 3rem auto;">
+                *Select an archival photograph below to initiate quantum mood scanning & decrypt Neel's cinematic bio... 🤖📸*
+            </p>
+            
+            <div class="row g-5 justify-content-center align-items-stretch">
+                <!-- Left side: The clickable scanning images -->
+                <div class="col-lg-6 d-flex flex-column align-items-center">
+                    <div class="scanner-viewport glass-panel neon-glow-cyan" id="scanner-viewport">
+                        <!-- Laser scan line -->
+                        <div class="scanner-laser" id="scanner-laser"></div>
+                        
+                        <!-- Photo container -->
+                        <div class="scanner-photo-container">
+                            <!-- Main scanned view -->
+                            <img id="scanned-image-view" src="images/1.jpeg" alt="Scanning Photo" class="scanned-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="scanned-placeholder d-flex flex-column justify-content-center align-items-center text-white-50">
+                                <i class="fas fa-microchip fa-3x mb-3 text-cyan"></i>
+                                <span>NO IMAGE DECRYPTED</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Selection grid of photos to scan -->
+                    <div class="scanner-selector-grid mt-4">
+                        <button class="scanner-thumbnail active" onclick="scanMemoryPhoto('images/1.jpeg', 0)">
+                            <img src="images/1.jpeg" alt="Childhood" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="thumb-fallback"><i class="fas fa-baby"></i></div>
+                        </button>
+                        <button class="scanner-thumbnail" onclick="scanMemoryPhoto('images/2.jpeg', 1)">
+                            <img src="images/2.jpeg" alt="Friendship" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="thumb-fallback"><i class="fas fa-users"></i></div>
+                        </button>
+                        <button class="scanner-thumbnail" onclick="scanMemoryPhoto('images/5.jpeg', 2)">
+                            <img src="images/5.jpeg" alt="Singer Cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="thumb-fallback"><i class="fas fa-microphone-alt"></i></div>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Right side: AI analysis results typewriter card -->
+                <div class="col-lg-6 d-flex">
+                    <div class="analysis-card glass-panel neon-glow-pink p-4 w-100 d-flex flex-column">
+                        <div class="analysis-status-header d-flex align-items-center mb-3">
+                            <span class="pulse-indicator-pink me-2"></span>
+                            <span class="text-uppercase tracking-widest text-white font-bold" style="font-size:0.75rem; letter-spacing: 2px;" id="analysis-status-label">Quantum Processor Idle</span>
+                        </div>
+                        
+                        <!-- Mini progress bar -->
+                        <div class="analysis-progress-bar mb-4">
+                            <div class="analysis-progress-fill" id="analysis-progress-fill"></div>
+                        </div>
+                        
+                        <!-- AI Typed out biography story -->
+                        <div class="analysis-text-display flex-grow-1 d-flex flex-column justify-content-center">
+                            <h4 class="neon-title-cyan mb-3" style="font-size: 1.15rem; font-family:'Cinzel', serif;" id="analysis-title">MEMORIES INITIALIZED</h4>
+                            <p class="banglish-epic-caption text-white-50 mt-0" style="font-size:1.05rem; line-height:1.7; text-align: left; min-height: 120px;" id="analysis-text">
+                                Click on any thumbnail image or the baby, friendship, and microphone icons to run the AI mood analysis scanner. The system will process Neel's documentary archives...
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="continue-story-btn neon-glow-cyan mt-5" id="btn-bio-continue" onclick="transitionToNextScene()">
+                Next Chapter 🎬
+            </button>
+        </div>
+    </section>
+
+
+    <!-- ==========================================================================
+         SCENE 7: CINEMATIC TIMELINE 📅
+         ========================================================================== -->
+    <section class="scene-container" id="scene-timeline">
+        <div class="timeline-container">
+            <h2 class="cinematic-title neon-title-cyan text-center mb-5">NEEL'S 20-YEAR TIMELINE</h2>
+            
+            <div class="timeline-line"></div>
+            
+            <!-- Timeline details -->
+            <div class="timeline-item timeline-item-left">
+                <div class="timeline-badge"></div>
+                <div class="timeline-card-wrapper">
+                    <div class="timeline-card glass-panel neon-glow-cyan">
+                        <span class="timeline-year">29 May 2006</span>
+                        <h4 class="timeline-title">The Rockstar Is Born! 🌟</h4>
+                        <p class="timeline-body">
+                            A legendary acoustic talent steps foot onto this earth on a sunny morning. The world didn't know it yet, but Arijit Singh got real competition!
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="timeline-item timeline-item-right">
+                <div class="timeline-badge"></div>
+                <div class="timeline-card-wrapper">
+                    <div class="timeline-card glass-panel neon-glow-pink">
+                        <span class="timeline-year">2012 - 2018</span>
+                        <h4 class="timeline-title">School Mischief & Vocals 🎤</h4>
+                        <p class="timeline-body">
+                            First raw melodies sung in classroom corners, classroom benches drummed, and lunchboxes vanished! Pura group er attention grabber.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="timeline-item timeline-item-left">
+                <div class="timeline-badge"></div>
+                <div class="timeline-card-wrapper">
+                    <div class="timeline-card glass-panel neon-glow-cyan">
+                        <span class="timeline-year">2020 - 2023</span>
+                        <h4 class="timeline-title">The Legendary friendship 😭</h4>
+                        <p class="timeline-body">
+                            Tor voice ta literally late night feels phase starts! Midnight status uploads, late night singing sessions, and permanently installed emotional damage.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="timeline-item timeline-item-right">
+                <div class="timeline-badge"></div>
+                <div class="timeline-card-wrapper">
+                    <div class="timeline-card glass-panel neon-glow-pink">
+                        <span class="timeline-year">2024 - 2025</span>
+                        <h4 class="timeline-title">Selfie & Stage Mastery 🎤📸</h4>
+                        <p class="timeline-body">
+                            Gallery storage resigning due to intense selfies! Voice clips and high acoustic covers shared across networks. A true documentary hero!
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="timeline-item timeline-item-left">
+                <div class="timeline-badge"></div>
+                <div class="timeline-card-wrapper">
+                    <div class="timeline-card glass-panel neon-glow-cyan">
+                        <span class="timeline-year">29 May 2026</span>
+                        <h4 class="timeline-title">Adulthood: Big 20! 👑🔥</h4>
+                        <p class="timeline-body">
+                            Entering adulting phase with high aspirations, music clips, real life, and permanent friendship goals. Pura main character status unlocked!
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="continue-story-btn neon-glow-cyan mt-5" id="btn-timeline-continue" onclick="transitionToNextScene()">
+                Continue The Story 🎬
+            </button>
+        </div>
+    </section>
+
+
+    <!-- ==========================================================================
+         SCENE 8: ARCADE GAME ZONE 🎮
+         ========================================================================== -->
+    <section class="scene-container" id="scene-games">
+        <div class="game-hub-container">
+            <h2 class="cinematic-title neon-title-cyan">ARCADE MEME ZONE</h2>
+            
+            <!-- Game HUD panel -->
+            <div class="arcade-hud-score">
+                <div class="arcade-score-glow">
+                    SCORE: <span id="hud-score-label">0</span>
+                </div>
+                <div class="arcade-score-glow" style="border-color: rgba(255, 45, 85, 0.2); color: var(--neon-pink);">
+                    LIVES: <span id="hud-lives-label">5</span>
+                </div>
+            </div>
+            
+            <!-- Game canvas wrapper viewport -->
+            <div class="game-canvas-wrapper">
+                
+                <!-- Start/Restart Screen Overlay -->
+                <div class="arcade-overlay-screen" id="arcade-start-overlay">
+                    <h3 class="arcade-screen-title text-uppercase" id="arcade-start-title" style="color: var(--neon-pink);">Neel's Birthday Arcade</h3>
+                    <p class="arcade-screen-desc" id="arcade-start-desc">
+                        Select a mini game below to challenge Neel! Dodge exams, pop helium balloons, and test friendship depth. Correct answers trigger massive combos!
+                    </p>
+                    <button class="arcade-play-btn" id="arcade-play-btn">Launch Game 🚀</button>
+                </div>
+                
+                <!-- Friendship Quiz Overlay Panel -->
+                <div class="quiz-overlay-screen" id="quiz-overlay-box">
+                    <!-- Injected by games.js -->
+                </div>
+                
+                <!-- Main Game Screen Canvas -->
+                <canvas class="game-viewport-canvas" id="arcade-canvas-viewport"></canvas>
+            </div>
+            
+            <!-- Game category selectors -->
+            <div class="game-selection-panel">
+                <button class="game-selector-tab active" data-game="balloon">
+                    <i class="fas fa-bullseye"></i> Balloon Pop
+                </button>
+                <button class="game-selector-tab" data-game="cake">
+                    <i class="fas fa-basket-shopping"></i> Catch the Cake
+                </button>
+                <button class="game-selector-tab" data-game="quiz">
+                    <i class="fas fa-feather-alt"></i> Friendship Quiz
+                </button>
+                <button class="game-selector-tab" data-game="dodge">
+                    <i class="fas fa-meteor"></i> Meme Dodge
+                </button>
+            </div>
+            <button class="continue-story-btn neon-glow-cyan mt-5" id="btn-games-continue" onclick="transitionToNextScene()">
+                Next Chapter 🎬
+            </button>
+        </div>
+    </section>
+
+
+    <!-- ==========================================================================
+         SCENE 9: FINAL CAKE CUTTING 🎂🔥
+         ========================================================================== -->
+    <section class="scene-container" id="scene-cake-cutting">
+        <div class="cake-scene-box">
+            <h2 class="cinematic-title neon-title-pink">MAKE A WISH, NEEL!</h2>
+            <p class="text-muted mb-5" style="font-size:0.95rem; max-width: 550px;">
+                *Click on the glowing candle or press the button below to blow out the flame and cut the cake! 🕯️🎂*
+            </p>
+            
+            <!-- CSS Pixel Cake drawing -->
+            <div class="cake-display-container" id="cake-display-panel">
+                <div class="cake-glow-backdrop"></div>
+                
+                <!-- Interactive Candle wick and flame -->
+                <div class="candle-element">
+                    <div class="candle-wick" id="candle-wick"></div>
+                    <div class="candle-flame" id="candle-flame"></div>
+                </div>
+                
+                <!-- Multi-layer cream cake -->
+                <div class="pixel-cake"></div>
+                <div class="cake-stand"></div>
+            </div>
+            
+            <button class="cake-interaction-btn" id="cake-interaction-btn">
+                Blow Candle 🕯️🔥
+            </button>
+            
+            <!-- Final emotional friendship message fading slowly -->
+            <div class="emotional-outro-text" id="final-emotional-msg">
+                “Bondhutto ta hoyto simple chilo… kintu memory gula legendary hoye gelo 😭🔥”
+                <div class="final-heart"><i class="fas fa-heart"></i></div>
+                
+                <!-- Glowing Social Reaction Buttons -->
+                <div class="social-reaction-panel mt-5" id="social-reaction-panel">
+                    <p class="text-white-50 text-uppercase tracking-widest mb-4" style="font-size:0.75rem; font-weight: 700; letter-spacing: 2px;">React & Connect with Neel</p>
+                    <div class="d-flex flex-wrap justify-content-center gap-3">
+                        <a href="https://wa.me/?text=Happy%2020th%20Birthday%20Neel!%20🎂🎤🔥%20You%20are%20legendary!" target="_blank" class="social-btn social-btn-wa">
+                            <i class="fab fa-whatsapp me-2"></i> Send Wish on WhatsApp
+                        </a>
+                        <a href="https://instagram.com" target="_blank" class="social-btn social-btn-ig">
+                            <i class="fab fa-instagram me-2"></i> Connect on Instagram
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         CORE JAVASCRIPT LIBRARIES & MODULES
+         ========================================== -->
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Games module code -->
+    <script src="games.js"></script>
+    
+    <!-- Core App logic orchestrator -->
+    <script src="app.js"></script>
+    
+    <!-- ==========================================
+         CINEMATIC LIGHTBOX MODAL FOR MEMORY GALLERY
+         ========================================== -->
+    <div class="cinematic-lightbox" id="cinematic-lightbox">
+        <button class="lightbox-close" id="lightbox-close" title="Close Gallery"><i class="fas fa-times"></i></button>
+        <button class="lightbox-nav lightbox-prev" id="lightbox-prev" title="Previous Photo"><i class="fas fa-chevron-left"></i></button>
+        <div class="lightbox-content-box">
+            <div class="lightbox-image-wrapper">
+                <div class="lightbox-blur-bg" id="lightbox-blur-bg"></div>
+                <img class="lightbox-img" id="lightbox-img" src="" alt="Zoomed Photo">
+            </div>
+            <div class="lightbox-caption" id="lightbox-caption">Caption text goes here...</div>
+        </div>
+        <button class="lightbox-nav lightbox-next" id="lightbox-next" title="Next Photo"><i class="fas fa-chevron-right"></i></button>
+    </div>
+
+    <!-- ==========================================
+         CINEMATIC HACKING ROUTER LOADER OVERLAY
+         ========================================== -->
+    <div id="cinematic-loader-overlay">
+        <div class="loader-content">
+            <div class="loader-glitch-text" id="loader-status-text">INITIALIZING EMOTIONAL SYSTEM...</div>
+            <div class="loader-percentage-bar">
+                <div class="loader-percentage-fill" id="loader-percentage-fill"></div>
+            </div>
+            <div class="loader-percent-num" id="loader-percent-num">0%</div>
+        </div>
+    </div>
+
+    <!-- Sequential Scene helper function -->
+    <script>
+        const sceneSequence = [
+            'birthday-blast',
+            'gallery',
+            'singer',
+            'photo-bio',
+            'timeline',
+            'games',
+            'cake-cutting'
+        ];
+        const musicMoodSequence = [
+            'celebration',
+            'celebration',
+            'singer',
+            'bio',
+            'timeline',
+            'games',
+            'finale'
+        ];
+        
+        function transitionToNextScene() {
+            if (!AppState.isLoggedIn) return;
+            const curIdx = sceneSequence.indexOf(AppState.currentScene);
+            if (curIdx === -1) return;
+            
+            const nextIdx = (curIdx + 1) % sceneSequence.length;
+            transitionToScene(sceneSequence[nextIdx], musicMoodSequence[nextIdx]);
+        }
+    </script>
+</body>
+</html>
